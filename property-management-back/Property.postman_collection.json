@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "b1e1e1e1-1234-5678-9abc-def012345678",
+    "name": "PropertyManager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for Property, Tenant, and MaintenanceTask CRUD APIs."
+  },
+  "item": [
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Get All Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/properties", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "properties"] }
+          }
+        },
+        {
+          "name": "Get Property by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/properties/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "properties", "1"] }
+          }
+        },
+        {
+          "name": "Create Property",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"12 Rue des Lilas, Paris, 75015\",\n  \"type\": \"RESIDENTIAL\",\n  \"status\": \"VACANT\",\n  \"purchaseDate\": \"2020-06-15\",\n  \"price\": 350000\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/properties", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "properties"] }
+          }
+        },
+        {
+          "name": "Update Property",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"8 Avenue Foch, Lyon, 69006\",\n  \"type\": \"COMMERCIAL\",\n  \"status\": \"OCCUPIED\",\n  \"purchaseDate\": \"2019-11-30\",\n  \"price\": 950000\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/properties/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "properties", "2"] }
+          }
+        },
+        {
+          "name": "Delete Property",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/properties/3", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "properties", "3"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "Get All Tenants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/tenants", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tenants"] }
+          }
+        },
+        {
+          "name": "Get Tenant by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/tenants/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tenants", "1"] }
+          }
+        },
+        {
+          "name": "Create Tenant",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jean Dupont\",\n  \"phone\": \"+33123456789\",\n  \"leaseStart\": \"2022-05-01\",\n  \"leaseEnd\": \"2023-04-30\",\n  \"paymentStatus\": \"PAID\",\n  \"propertyId\": 3\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/tenants", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tenants"] }
+          }
+        },
+        {
+          "name": "Update Tenant",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marie Curie\",\n  \"phone\": \"+33456789012\",\n  \"leaseStart\": \"2023-01-15\",\n  \"leaseEnd\": \"2024-01-14\",\n  \"paymentStatus\": \"PENDING\",\n  \"propertyId\": 2\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/tenants/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tenants", "2"] }
+          }
+        },
+        {
+          "name": "Delete Tenant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/tenants/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tenants", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Tasks",
+      "item": [
+        {
+          "name": "Get All Maintenance Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/maintenance", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "maintenance"] }
+          }
+        },
+        {
+          "name": "Get Maintenance Task by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/maintenance/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "maintenance", "1"] }
+          }
+        },
+        {
+          "name": "Create Maintenance Task",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Fix leaking roof\",\n  \"status\": \"COMPLETED\",\n  \"scheduledDate\": \"2022-03-15\",\n  \"propertyId\": 1\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/maintenance", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "maintenance"] }
+          }
+        },
+        {
+          "name": "Update Maintenance Task",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Repaint exterior walls\",\n  \"status\": \"IN_PROGRESS\",\n  \"scheduledDate\": \"2023-02-20\",\n  \"propertyId\": 3\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/maintenance/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "maintenance", "2"] }
+          }
+        },
+        {
+          "name": "Delete Maintenance Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "http://localhost:8080/api/maintenance/3", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "maintenance", "3"] }
+          }
+        }
+      ]
+    }
+  ]
+}
