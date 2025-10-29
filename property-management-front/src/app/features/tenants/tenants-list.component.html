@@ -1,0 +1,71 @@
+<div class="tenants-container">
+  <div class="page-header">
+    <h2>Gestion des Locataires</h2>
+    <div class="header-actions">
+      <button mat-stroked-button [routerLink]="['/']">
+        Retour
+      </button>
+      <button mat-raised-button color="primary" [routerLink]="['create']">
+        <mat-icon>add</mat-icon>
+        Nouveau locataire
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let t">{{ t.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let t">{{ t.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+      <td mat-cell *matCellDef="let t">{{ t.phone }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="leaseStart">
+      <th mat-header-cell *matHeaderCellDef>Début du bail</th>
+      <td mat-cell *matCellDef="let t">{{ t.leaseStart | date }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="leaseEnd">
+      <th mat-header-cell *matHeaderCellDef>Fin du bail</th>
+      <td mat-cell *matCellDef="let t">{{ t.leaseEnd | date }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="paymentStatus">
+      <th mat-header-cell *matHeaderCellDef>Statut de paiement</th>
+      <td mat-cell *matCellDef="let t">{{ t.paymentStatus }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let t">
+        <div class="action-buttons">
+          <button mat-icon-button [routerLink]="[t.id]" color="primary">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button [routerLink]="[t.id, 'edit']" color="accent">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteTenant(t.id)" color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  </div>
+
+  <mat-paginator [pageSize]="10" [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator>
+</div>

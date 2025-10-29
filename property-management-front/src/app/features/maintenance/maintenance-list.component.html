@@ -1,0 +1,66 @@
+<div class="maintenance-container">
+  <div class="page-header">
+    <h2>Gestion de la Maintenance</h2>
+    <div class="header-actions">
+      <button mat-stroked-button [routerLink]="['/']">
+        Retour
+      </button>
+      <button mat-raised-button color="primary" [routerLink]="['create']">
+        <mat-icon>add</mat-icon>
+        Nouvelle tâche
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>Identifiant</th>
+      <td mat-cell *matCellDef="let t">{{ t.taskId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Description</th>
+      <td mat-cell *matCellDef="let t">{{ t.description }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let t">{{ t.status }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="scheduledDate">
+      <th mat-header-cell *matHeaderCellDef>Date prévue</th>
+      <td mat-cell *matCellDef="let t">{{ t.scheduledDate | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="propertyId">
+      <th mat-header-cell *matHeaderCellDef>Propriété ID</th>
+      <td mat-cell *matCellDef="let t">{{ t.propertyId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let t">
+        <div class="action-buttons">
+          <button mat-icon-button [routerLink]="[t.taskId]" color="primary">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button [routerLink]="[t.taskId, 'edit']" color="accent">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteTask(t.taskId)" color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  </div>
+
+  <mat-paginator [pageSize]="10" [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator>
+</div>
